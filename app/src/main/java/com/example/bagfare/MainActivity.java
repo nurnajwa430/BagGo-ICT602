@@ -34,7 +34,8 @@ public class MainActivity extends AppCompatActivity {
     RadioButton business;
     TextView result;
 
-    static final String URL = "https://github.com/nurnajwa430/BagGo-ICT602";
+    static final String URL =
+            "https://github.com/nurnajwa430/BagGo-ICT602";
 
     final int navy = 0xFF172B46;
     final int red = 0xFFB32636;
@@ -55,11 +56,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     GradientDrawable rounded(int color, int radius) {
-
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(color);
         shape.setCornerRadius(dp(radius));
-
         return shape;
     }
 
@@ -75,7 +74,6 @@ public class MainActivity extends AppCompatActivity {
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(beige);
-
         setContentView(root);
 
         WindowCompat.getInsetsController(getWindow(), root)
@@ -90,7 +88,6 @@ public class MainActivity extends AppCompatActivity {
                     WindowInsetsCompat.Type.systemBars());
 
             v.setPadding(b.left, b.top, b.right, b.bottom);
-
             return i;
         });
 
@@ -107,13 +104,11 @@ public class MainActivity extends AppCompatActivity {
 
         shareTitle.setSpan(
                 new ForegroundColorSpan(white),
-                0,
-                shareTitle.length(),
+                0, shareTitle.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         bar.getMenu().add(0, 1, 0, shareTitle)
-                .setShowAsAction(
-                        MenuItem.SHOW_AS_ACTION_ALWAYS);
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
         bar.getMenu().add(0, 2, 1, "About");
 
@@ -143,15 +138,9 @@ public class MainActivity extends AppCompatActivity {
                 1f));
 
         body = new LinearLayout(this);
-
         body.setOrientation(LinearLayout.VERTICAL);
         body.setBackgroundColor(beige);
-
-        body.setPadding(
-                dp(20),
-                dp(16),
-                dp(20),
-                dp(40));
+        body.setPadding(dp(20), dp(16), dp(20), dp(40));
 
         scroll.addView(body);
 
@@ -164,7 +153,6 @@ public class MainActivity extends AppCompatActivity {
     void form() {
 
         aboutBack.setEnabled(false);
-
         body.removeAllViews();
 
         getLayoutInflater().inflate(
@@ -195,7 +183,6 @@ public class MainActivity extends AppCompatActivity {
 
                 if ("Baggage Fee Calculator"
                         .equals(text.getText().toString())) {
-
                     hasHeading = true;
                     break;
                 }
@@ -211,7 +198,6 @@ public class MainActivity extends AppCompatActivity {
             heading.setTextColor(navy);
             heading.setTypeface(null, Typeface.BOLD);
             heading.setGravity(android.view.Gravity.CENTER);
-
             heading.setPadding(0, dp(4), 0, dp(8));
 
             formLayout.addView(heading, 0);
@@ -227,13 +213,7 @@ public class MainActivity extends AppCompatActivity {
         result.setBackground(rounded(navy, 14));
         result.setTextColor(white);
         result.setTextSize(16);
-
-        result.setPadding(
-                dp(16),
-                dp(14),
-                dp(16),
-                dp(14));
-
+        result.setPadding(dp(16), dp(14), dp(16), dp(14));
         result.setLineSpacing(dp(2), 1f);
 
         addSpacing(result, 4, 16);
@@ -246,8 +226,7 @@ public class MainActivity extends AppCompatActivity {
 
     void addSpacing(View view, int top, int bottom) {
 
-        ViewGroup.LayoutParams params =
-                view.getLayoutParams();
+        ViewGroup.LayoutParams params = view.getLayoutParams();
 
         if (params instanceof ViewGroup.MarginLayoutParams) {
 
@@ -271,7 +250,6 @@ public class MainActivity extends AppCompatActivity {
             ViewGroup group = (ViewGroup) view;
 
             for (int i = 0; i < group.getChildCount(); i++) {
-
                 applyTheme(group.getChildAt(i));
             }
 
@@ -302,7 +280,6 @@ public class MainActivity extends AppCompatActivity {
             input.setTextColor(navy);
             input.setHintTextColor(0xFF666666);
             input.setTextSize(16);
-
             input.setBackgroundTintList(null);
 
             GradientDrawable inputShape = rounded(white, 10);
@@ -310,13 +287,7 @@ public class MainActivity extends AppCompatActivity {
             inputShape.setStroke(dp(1), 0xFFD7CCBA);
 
             input.setBackground(inputShape);
-
-            input.setPadding(
-                    dp(14),
-                    dp(10),
-                    dp(14),
-                    dp(10));
-
+            input.setPadding(dp(14), dp(10), dp(14), dp(10));
             input.setMinHeight(dp(50));
 
             addSpacing(input, 4, 10);
@@ -364,7 +335,6 @@ public class MainActivity extends AppCompatActivity {
         v.setText(text);
         v.setTextSize(16);
         v.setTextColor(navy);
-
         v.setPadding(0, dp(8), 0, dp(8));
 
         body.addView(v);
@@ -401,9 +371,7 @@ public class MainActivity extends AppCompatActivity {
                     field.getText().toString().trim());
 
             if (n.signum() >= 0) {
-
                 field.setError(null);
-
                 return n;
             }
 
@@ -509,7 +477,6 @@ public class MainActivity extends AppCompatActivity {
                             getSystemService(INPUT_METHOD_SERVICE);
 
             if (keyboard != null) {
-
                 keyboard.hideSoftInputFromWindow(
                         focused.getWindowToken(), 0);
             }
@@ -539,3 +506,43 @@ public class MainActivity extends AppCompatActivity {
         heading.setTypeface(null, Typeface.BOLD);
 
         label("Excess Baggage Fee Calculator");
+
+        label("A mobile application developed for ICT602.");
+
+        label("Developer: NUR NAJWA AIMAN BINTI MOHAMMAD NOR");
+
+        label("Group: D1CDCS240/5B");
+
+        label("Student number: 2024672302");
+
+        label("Programme code: CDCS240");
+
+        label("Copyright 2026 NUR NAJWA AIMAN BINTI MOHAMMAD NOR");
+
+        TextView link = label(URL);
+
+        android.text.util.Linkify.addLinks(
+                link,
+                android.text.util.Linkify.WEB_URLS);
+
+        link.setLinkTextColor(red);
+
+        link.setMovementMethod(
+                android.text.method.LinkMovementMethod
+                        .getInstance());
+
+        button("Back to calculator", this::form);
+    }
+
+    void share() {
+
+        Intent send = new Intent(Intent.ACTION_SEND);
+
+        send.setType("text/plain");
+
+        send.putExtra(Intent.EXTRA_TEXT, URL);
+
+        startActivity(
+                Intent.createChooser(send, "Share BagGo"));
+    }
+}
